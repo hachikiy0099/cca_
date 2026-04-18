@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HBD CACA🎂</title>
+
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+  background: url("jb.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* CARD */
+.card {
+  width: 400px;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: rgb(255, 255, 255);
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* TOMBOL */
+button {
+  display: block;
+  margin: 15px auto;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: rgb(0, 0, 0);
+  color: rgb(243, 243, 243);
+  cursor: pointer;
+}
+
+/* FOTO TEMAN */
+#foto {
+  margin-top: 5px;
+  width: 300x;
+  max-width: 100%;
+  border-radius: 15px;
+
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 0.5s;
+}
+
+#foto.show {
+  opacity: 1;
+  transform: scale(1);
+  animation: goyang 0.5s infinite alternate;
+}
+
+@keyframes goyang {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+/* KUCING */
+.cat {
+  width: 150px;
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+
+  opacity: 0;
+  transform: scale(0.5);
+  transition: 0.5s;
+}
+
+.cat.show {
+  opacity: 1;
+  transform: scale(1);
+  animation: goyang 0.5s infinite alternate;
+}
+
+/* ANIMASI GOYANG */
+@keyframes goyang {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+  <h1>😜 SELAMAT ULTAH HAMUT BATOLA 😜</h1>
+  <p>diklik ya cacaa💌</p>
+
+  <button onclick="tampil()">Open</button>
+
+  <!-- FOTO TEMAN -->
+  <img id="foto" src="CC.png">
+
+  <!-- KUCING -->
+  <img src="cat.jpg" class="cat">
+
+  <!-- AUDIO -->
+  <audio id="lagu" src="jc.mp3"></audio>
+</div>
+
+<script>
+function tampil() {
+  document.getElementById("foto").classList.add("show");
+  document.querySelector(".cat").classList.add("show");
+
+
+  let audio = document.getElementById("lagu");
+  audio.currentTime = 0;
+  audio.play().catch(() => {
+    alert("Klik lagi ya biar lagunya nyala 😭");
+  });
+}
+</script>
+
+</body>
+</html>
